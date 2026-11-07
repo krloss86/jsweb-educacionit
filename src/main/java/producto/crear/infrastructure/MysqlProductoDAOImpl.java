@@ -61,9 +61,29 @@ public class MysqlProductoDAOImpl implements ProductoDAO {
 	}
 
 	@Override
-	public ArticuloEntity buscarProducto(Integer id) {
-		// TODO Auto-generated method stub
-		return null;
+	public ArticuloEntity buscarProducto(Integer id) throws Exception{
+		Connection conn = DbManager.getConnection();
+		
+		String sql = "SELECT * FROM articulos";
+		
+		System.err.println(sql);
+		
+		PreparedStatement pst = conn.prepareStatement(sql);
+		
+		ResultSet rs =  pst.executeQuery();
+		
+		ArticuloEntity articulo = null;
+		if(rs.next()) {
+			Integer _id = rs.getInt(1);
+			String titulo = rs.getString(2);
+			String codigo = rs.getString(3);
+			Double precio = rs.getDouble(4);
+			Integer tipo = rs.getInt(5);
+			
+			articulo = new ArticuloEntity(_id,titulo,codigo,precio, tipo);
+		}
+		
+		return articulo;		
 	}
 
 	@Override

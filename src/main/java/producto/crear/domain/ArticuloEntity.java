@@ -82,6 +82,7 @@ public class ArticuloEntity {
 	public void setTipo(Integer tipo) {
 		this.tipo = tipo;
 	}
+
 	
 	
 }

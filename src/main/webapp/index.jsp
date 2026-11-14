@@ -4,7 +4,7 @@
 	<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
 	<script type="text/javascript">
 		async function buscar () {
-			const response = await fetch('http://localhost:8080/jsweb-educacionit/producto?codigo=1');
+			const response = await fetch('http://localhost:8080/<%=request.getContextPath()%>/producto?codigo=1');
 			const producto = await response.json();
 			<%=Math.random()%>
 			document.getElementById('contenido').innerHTML = JSON.stringify(producto);
@@ -40,6 +40,13 @@
 	    </div>
 
     	<button type="submit">Enviar</button>
+	</form>
+	
+	<hr/>
+	<form action="<%=request.getContextPath()%>/upload" enctype="multipart/form-data" 
+		method="POST">
+		<input type="file" name="file">
+		<button type="submit">Upload</button>
 	</form>
 </body>
 </html>

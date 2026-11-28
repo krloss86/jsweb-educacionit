@@ -21,6 +21,8 @@ import producto.crear.domain.ResultadoValidacion;
 import producto.crear.infrastructure.MysqlProductoDAOImpl;
 import producto.crear.infrastructure.ProductoRequestValidador;
 import producto.crear.infrastructure.ProductoService;
+import servlet.parsers.BaseParser;
+import servlet.parsers.CSVParse;
 import servlet.parsers.IParseable;
 import servlet.parsers.ParserBuilders;
 
@@ -37,7 +39,11 @@ public class UploadProductoFromFile extends HttpServlet {
 		int idx = partCSV.getSubmittedFileName().lastIndexOf(".");
 		String ext = partCSV.getSubmittedFileName().substring(idx+1, partCSV.getSubmittedFileName().length());
 		
-		IParseable<Collection<ProductoRequest>> parser = new ParserBuilders().buildParse(ext);//xlsx
+		IParseable<Collection<ProductoRequest>> parser = new ParserBuilders().buildParse(ext);//xlsx		
+		
+		//sacando la clase base de la clase que implementa la interface
+		//BaseParser -> CSVParse -> IParseable
+		((BaseParser)parser).setInputStream(partCSV.getInputStream());
 		
 		Collection<ProductoRequest> articulos = parser.parse(); // se lanza un runtime exception	
 				

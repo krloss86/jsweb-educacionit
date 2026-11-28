@@ -1,29 +1,17 @@
 package servlet.parsers;
 
 import java.io.BufferedReader;
-import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Collection;
 
 import producto.crear.domain.ProductoRequest;
 
-public class CSVParse implements IParseable<Collection<ProductoRequest>>{
-	
-	private InputStream inputStream;
-	
+public class CSVParse extends BaseParser implements IParseable<Collection<ProductoRequest>>{
+		
 	public CSVParse() {
 		//lo dejo porque en el builder despues lo necesito 
-	}
-	
-	public CSVParse(InputStream inputStream) {
-		if(inputStream == null) {
-			throw new RuntimeException("CSV IS IS NULL");
-		}
-		this.inputStream = inputStream;
-	}
-	
-	//no lo paso por constructor sino por setter
+	}			
 	
 	@Override
 	public Collection<ProductoRequest> parse() throws GenericParseExeption {
@@ -32,7 +20,7 @@ public class CSVParse implements IParseable<Collection<ProductoRequest>>{
 		try {
 			try (BufferedReader reader = new BufferedReader(
 					new InputStreamReader(
-						this.inputStream)
+						super.getInputStream())
 					) 
 				) {
 			
@@ -57,11 +45,5 @@ public class CSVParse implements IParseable<Collection<ProductoRequest>>{
 			
 		return articulos;
 	}
-	
-	public void setInputStream(InputStream is) {
-		if(is == null) {
-			throw new RuntimeException("CSV IS IS NULL");
-		}
-		this.inputStream = is;
-	}
+
 }

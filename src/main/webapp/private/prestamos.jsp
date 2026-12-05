@@ -1,18 +1,22 @@
-<%
-    Integer clienteIdSesion = (Integer) session.getAttribute("clienteId");
-    String clienteNombreSesion = (String) session.getAttribute("clienteNombre");
-    String clienteApellidoSesion = (String) session.getAttribute("clienteApellido");
+<%@page import="java.util.Iterator"%>
+<%@page import="servlet.USER_SESSION_ENUM"%>
+<%@page import="servlet.UserSessionData"%>
+
+<%    
+    UserSessionData userSessionData = (UserSessionData) session.getAttribute(USER_SESSION_ENUM.USER_DATA.name());    
+    //no recomiendo escribir logica, mas alla de la de presentacion.
 %>
 <html>
 <head>
     <title>Simulador de Prestamos</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+    
     <script type="text/javascript">
         const BASE = '<%=request.getContextPath()%>';
 
-        const CLIENTE_SESION_ID = <%= clienteIdSesion %>;
-        const CLIENTE_SESION_NOMBRE = '<%= clienteNombreSesion %> <%= clienteApellidoSesion %>';
+        const CLIENTE_SESION_ID = <%= userSessionData.getClienteId() %>;
+        const CLIENTE_SESION_NOMBRE = '<%= userSessionData.getClienteNombreCompleto() %> ';
 
         async function cargarClientes() {
             const resp = await fetch(BASE + '/api/cliente');
@@ -116,7 +120,7 @@
         <div class="d-flex justify-content-between align-items-center">
             <h2>Simulador de Prestamos</h2>
             <div>
-                <span class="me-3">Hola, <strong><%= clienteNombreSesion %> <%= clienteApellidoSesion %></strong></span>
+                <span class="me-3">Hola, <strong><%= userSessionData.getClienteNombreCompleto() %></strong></span>
                 <a href="<%=request.getContextPath()%>/login?action=logout" class="btn btn-outline-secondary btn-sm">Cerrar sesion</a>
             </div>
         </div>

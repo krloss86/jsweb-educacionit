@@ -1,6 +1,8 @@
 package servlet;
 
 import java.io.IOException;
+import java.util.Enumeration;
+import java.util.Iterator;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -36,11 +38,20 @@ public class LoginServlet extends HttpServlet {
                 return;
             }
 
-            HttpSession session = req.getSession();
-            session.setAttribute("clienteId", cliente.getId());
-            session.setAttribute("clienteNombre", cliente.getNombre());
-            session.setAttribute("clienteApellido", cliente.getApellido());
-
+            HttpSession session = req.getSession(true); // Crea una nueva sesión si no existe
+            session.setMaxInactiveInterval(5 * 60 * 1000); // Configura el tiempo de inactividad a 0 segundos (sin límite)
+            
+            UserSessionData userSessionData = new UserSessionData(cliente.getId(), cliente.getNombre(), cliente.getApellido());            
+            session.setAttribute(USER_SESSION_ENUM.USER_DATA.name(), userSessionData);
+            
+            /*
+            Iterator<String> claves = session.getAttributeNames().asIterator();
+            while(claves.hasNext()) {
+				String clave = claves.next();
+				Object objeto = session.getAttribute(clave);
+				System.out.println("Clave de session: " + clave);
+			}
+            */
             resp.sendRedirect(req.getContextPath() + "/private/prestamos.jsp");
 
         } catch (Exception e) {

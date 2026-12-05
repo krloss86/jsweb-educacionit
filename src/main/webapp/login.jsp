@@ -16,7 +16,7 @@
                             <div class="alert alert-danger">
                                 <%= request.getAttribute("error") %>
                             </div>
-                        <% } %>
+                        <% } %>                       
 
                         <form action="<%=request.getContextPath()%>/login" method="POST">
                             <div class="mb-3">

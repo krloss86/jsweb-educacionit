@@ -90,6 +90,6 @@ public class UploadProductoFromFile extends HttpServlet {
 		maparesultado.put("fails", mapaDeErrorXRegistro);
 
 		ObjectMapper om = new ObjectMapper();
-		resp.getWriter().print(om.writeValueAsString(maparesultado));
+		resp.getWriter().print(om.writeValueAsString(maparesultado));		
 	}
 }

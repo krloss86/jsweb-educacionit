@@ -23,11 +23,12 @@ public class AuthFilter implements Filter {
         HttpServletResponse resp = (HttpServletResponse) response;
         HttpSession session = req.getSession(false);// Obtiene la sesión actual sin crear una nueva
 
-        if (session == null || session.getAttribute("clienteId") == null) {
-            resp.sendRedirect(req.getContextPath() + "/login.jsp");
+        if (session == null || session.getAttribute(USER_SESSION_ENUM.USER_DATA.name()) == null) {
+            resp.sendRedirect(req.getContextPath() + "/login.jsp?loginRequired=true");
             return;
         }
 
+        //todo ok -> continuar con la cadena de filtros
         chain.doFilter(request, response);
     }
 }
